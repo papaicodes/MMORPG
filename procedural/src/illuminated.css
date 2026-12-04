@@ -1,0 +1,129 @@
+body>aside{top:auto;bottom:19px;left:22px;width:235px;padding:5px 12px 6px 43px;border:0;border-left:3px double #ad9067;background:linear-gradient(90deg,#33252af5,#342b2ad9 70%,transparent);box-shadow:none;text-shadow:1px 1px #201914}#portrait{position:absolute;width:52px;height:52px;left:-16px;top:-17px;border:4px double #dac195;border-radius:50%;background:radial-gradient(#c3ab81,#745e48);box-shadow:0 0 0 2px #38282a}body>aside b{font:small-caps 20px Georgia;color:#f4deb2}body>aside small{font-size:11px;color:#f3dfb6}meter{height:10px;border:none;appearance:none;background:transparent}meter::-webkit-meter-bar{height:8px;border:1px solid #453334;border-radius:2px;background:#292629}meter::-webkit-meter-optimum-value{background:linear-gradient(#f3c877,#96713b)}#hp::-webkit-meter-optimum-value,#target meter::-webkit-meter-optimum-value{background:linear-gradient(#ea8a78,#bd4152 48%,#822e3d)}aside meter[title=Vigor]::-webkit-meter-optimum-value{background:linear-gradient(#87bcb3,#477f83)}
+#atlas:not(.large){width:139px;top:18px;right:20px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px double #c7ac7d;background:#9a956d;box-shadow:0 0 0 2px #3b2b26,0 3px 10px #29252380}#atlas:not(.large) svg{border-radius:50%;height:100%}#atlas:not(.large) button{position:absolute;bottom:4px;left:16%;width:68%;background:#41352ad9;color:#f1debc;border:none;border-radius:50%;font-size:10px;z-index:1}#region{top:170px;right:17px;max-width:225px;background:linear-gradient(90deg,transparent,#302923d6);border:0;border-right:2px solid #a98c61;box-shadow:none;text-shadow:1px 1px #30261c;padding:8px 12px}#place{font:small-caps 18px Georgia;color:#f7e6c6}#target{top:14px;left:50%;transform:translateX(-50%);border:3px double #b79963;padding:4px 15px;font:14px Georgia;border-radius:3px 18px}footer{bottom:8px;border:none;background:linear-gradient(0deg,#292323dd,#392d2366,transparent);box-shadow:none;padding:3px 11px}footer>div:first-child button{height:36px;min-width:36px;margin:1px;border:3px double #c5ae80;border-radius:45% 45% 35% 35%;background:radial-gradient(at 40% 22%,#805755,#46383d 65%,#231f23);box-shadow:0 1px 2px #20191a;color:#f5dfac}footer button:disabled{filter:saturate(.3);color:#a9a499}#actions button{font:11px Georgia;background:#3e3531e0;border-color:#877555;padding:3px 5px;color:#eedfc0}#msg{font-size:12px;color:#f6e6c7;text-shadow:1px 1px #352b1e}#wardrobe,.rpg-dialog{background:linear-gradient(135deg,#443739,#262725 55%,#392f2b);border:4px double #b69c6e}#wardrobe h2,.rpg-dialog h2{color:#e8ce98;font-variant:small-caps}@media(max-width:900px){body>aside{bottom:auto;top:23px;width:160px}footer{width:98vw}#atlas:not(.large){width:110px}#region{top:134px}}
+
+/* Engastes de cobre e esmalte do equipamento de viagem. */
+body>aside{border-radius:5px 18px 7px 4px;background:linear-gradient(115deg,#34252a 0%,#47332f 65%,#40302ada);border:3px double #b49565;padding-left:44px}
+#atlas svg text{paint-order:stroke;stroke:#574935;stroke-width:.6px;fill:#fff0ce}
+footer>div:first-child button{background:radial-gradient(ellipse at 34% 23%,#946b52,#4c3540 58%,#25242a);border-radius:8px 8px 13px 13px}
+#wardrobe,.rpg-dialog{background:linear-gradient(100deg,#eee0bd,#dccba8 65%,#d3bf96);color:#382b26;box-shadow:inset 0 0 0 2px #71573d,inset 0 0 16px #81603d66,0 8px 28px #211d1caf}
+#wardrobe h2,.rpg-dialog h2{color:#5f3731;border-bottom:3px double #9c805e;padding-bottom:5px}
+.rpg-dialog button,#wardrobe button{background:#504239;color:#fff0cf;border:1px solid #977b54}
+
+/* Material and ornament language shared with the Forge's illustrated interface kit. */
+:root{--valen-gold:#d7b97f;--valen-brown:#44332e;--valen-ink:#302a29;--valen-parchment:#e7d5b0}
+body>aside,#region,#target{
+  border:3px double #c7a46c;
+  background:
+    linear-gradient(135deg,transparent 9px,#b59364 10px,#b59364 11px,transparent 12px) top left/21px 21px no-repeat,
+    radial-gradient(ellipse at 35% 20%,#635047,#382c2e 70%,#272528);
+  box-shadow:inset 0 0 0 2px #352a2b,inset 0 0 0 4px #745b44,0 7px 23px #1717178c;
+}
+body>aside{bottom:18px;left:24px;width:273px;padding:12px 17px 13px 65px;min-height:126px}
+body>aside b{font:bold small-caps 22px Georgia;color:#f5ddab;letter-spacing:.03em}
+body>aside small{line-height:1.4}
+#portrait{width:74px;height:74px;top:12px;left:-23px;border:5px ridge #c09d65;outline:2px solid #3e3430;border-radius:48% 48% 40% 40%;box-shadow:0 3px 8px #12141499;background:radial-gradient(ellipse at top,#d8c5a0,#7b6650 72%)}
+body>aside meter{margin-top:4px}
+#region{top:177px;right:22px;max-width:275px;padding:9px 16px;border-radius:4px;text-align:right}
+#place{font-size:19px;letter-spacing:.025em}
+#target{top:14px;max-width:90vw;min-width:200px;text-align:center;border-radius:8px 8px 20px 20px;color:#f3e2bb}
+footer{
+  left:50%;bottom:8px;max-width:calc(100vw - 20px);width:max-content;
+  padding:10px 14px 8px;border-radius:20px 20px 6px 6px;
+  border:2px solid #ac8654;background:radial-gradient(ellipse at 50% 1%,#614535ee,#31282bea 72%);
+  box-shadow:inset 0 0 0 2px #46342f,0 9px 28px #10100f99
+}
+footer>div:first-child{display:flex;gap:4px;justify-content:center}
+footer>div:first-child button{
+  min-width:47px;height:49px;margin:0;border:2px solid #cba86e;border-radius:9px 9px 13px 13px;
+  background:radial-gradient(ellipse at 35% 18%,#987054,#403039 68%,#25242b);
+  box-shadow:inset 0 1px #e5ca9966,inset 0 -3px #17191a88,0 2px #231f20;
+  color:#f5e4bf;font:700 13px Georgia;
+  text-shadow:0 1px #241c1c
+}
+footer button:hover,#actions button:hover{filter:brightness(1.17)}
+footer button:focus-visible,.rpg-dialog button:focus-visible,#wardrobe button:focus-visible,#atlas button:focus-visible{outline:2px solid #fff1b9;outline-offset:3px}
+.valen-shortcut{display:flex;flex-direction:column;align-items:center;gap:3px;justify-content:center;min-width:60px}
+.valen-shortcut::before{content:"";display:block;width:29px;height:29px;background-image:var(--valen-sigil);background-position:center;background-repeat:no-repeat;background-size:contain;flex:none}
+#actions{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#actions button{font:11px Georgia;border:1px solid #8f7956;padding:5px 8px;border-radius:4px;background:linear-gradient(165deg,#473b35,#2f2b2c)}
+#msg{font:italic 12px Georgia;margin-top:5px;max-width:620px;min-height:15px}
+#wardrobe,.rpg-dialog{
+  border:8px ridge #a88955;
+  border-radius:8px;outline:2px solid #362b2a;
+  background:
+    radial-gradient(ellipse at 20% 9%,#fff1cd55,transparent 35%),
+    repeating-linear-gradient(0deg,transparent 0 24px,#947c5420 25px 26px),
+    linear-gradient(125deg,#f1e2bd,#dbc8a3 62%,#c1a77e);
+  color:#392d29;
+  box-shadow:inset 0 0 0 3px #5f4635,inset 0 0 0 5px #e0c994,0 10px 55px #181515b8
+}
+#wardrobe h2,.rpg-dialog h2{font:small-caps bold 25px Georgia;text-shadow:0 1px #fff5cf;border-bottom:2px solid #a58c65;padding:5px 0 9px;color:#6b4033}
+#wardrobe button,.rpg-dialog button{border:1px solid #98805a;box-shadow:inset 0 1px #e5c59140;background:linear-gradient(#685043,#493b36);color:#fff0d0;border-radius:4px}
+#wardrobe .cells{gap:5px}
+#wardrobe .cells button{height:42px;border:2px ridge #9c8057;background:radial-gradient(ellipse at top,#6a6054,#332e2d)}
+#wardrobe .cells button.chosen{outline:2px solid #d39d44;box-shadow:0 0 9px #dcaa6280}
+#wardrobe .paper{padding:12px 5px;border:3px double #b69a6f;background:radial-gradient(ellipse at center,#d4c7a5,#867b66 92%)}
+#wardrobe .numbers{grid-template-columns:repeat(2,minmax(0,1fr));background:#ffffff45;border:1px solid #b6a181;padding:8px}
+#wardrobe .numbers strong{color:#753e2f}
+.rpg-dialog p{line-height:1.4;border-bottom:1px dashed #b79f7c;padding-bottom:9px}
+#atlas{z-index:4;right:20px;top:18px;border:4px ridge #c1a372;border-radius:10px;background:#4e4336;box-shadow:0 3px 22px #1f201d99;padding:5px;width:183px;aspect-ratio:auto}
+#atlas:not(.large){width:183px;top:18px;right:20px;aspect-ratio:auto;border-radius:9px;overflow:visible}
+#atlas button,#atlas:not(.large) button{
+  position:relative;inset:auto;width:100%;border:0;border-bottom:1px solid #b6976b;
+  border-radius:0;background:linear-gradient(#65503e,#392d2c);display:flex;
+  align-items:center;justify-content:center;gap:5px;color:#f6e4b5;
+  font:small-caps 12px Georgia;padding:5px 4px
+}
+#atlas button small{font:10px Georgia;opacity:.8}
+#atlas .atlas-compass{font-size:17px;color:#d3ae6f}
+#atlas .atlas-art{aspect-ratio:1;position:relative;overflow:hidden;border:1px solid #7a694b;background:#bcb18c}
+#atlas .atlas-art canvas,#atlas .atlas-art svg{width:100%;height:100%;position:absolute;inset:0;display:block;border:0;border-radius:0}
+#atlas .atlas-art svg{pointer-events:none}
+#atlas .atlas-art svg circle{pointer-events:visiblePainted}
+#atlas svg .district-label{fill:#5b4b34;stroke:#e8dfbb;stroke-width:.5px;font:italic 3.1px Georgia}
+#atlas svg .atlas-poi{fill:#f1c77d;stroke:#5e3c31;stroke-width:.28px}
+#atlas svg .atlas-exit{fill:#eac28b;stroke:#543b30;stroke-width:.3px}
+#atlas svg .atlas-pin{fill:#b74e45;stroke:#fff1c3;stroke-width:.53px}
+#atlas .atlas-caption{font:italic 10px Georgia;text-align:center;color:#dec89e;letter-spacing:.06em;padding:5px 0 2px}
+#atlas.large,#atlas:not(.large).large{width:min(76vh,84vw);max-height:90vh;top:50%;right:auto;left:50%;transform:translate(-50%,-50%);border-radius:10px}
+#atlas.large .atlas-art{max-height:min(72vh,76vw)}
+#atlas.large .atlas-caption{font-size:13px}
+#region{top:282px;right:20px;max-width:236px;z-index:3}
+@media(max-width:900px){
+ body>aside{top:14px;bottom:auto;left:12px;width:226px;min-height:106px;padding:9px 10px 10px 55px}
+ #portrait{width:60px;height:60px;left:-13px;top:14px}
+ #atlas:not(.large){width:132px;right:10px;top:10px}
+ #atlas:not(.large) button{font-size:10px}
+ #atlas .atlas-caption{font-size:8px}
+ #region{top:208px;right:9px;max-width:165px}
+ footer{bottom:4px;padding:5px;max-width:98vw}
+ .valen-shortcut::before{width:24px;height:24px}
+ #actions button{font-size:9px}
+}
+footer .skill-ribbon>button{
+ position:relative;
+ padding:0;
+ background-image:var(--skill-art,none),linear-gradient(140deg,#4e4748,#231f27);
+ background-position:center;
+ background-repeat:no-repeat;
+ background-size:96% 96%,cover;
+ min-width:48px;
+}
+.skill-key,.skill-cooldown{
+ position:absolute;
+ font:700 11px Georgia,serif;
+ background:#29232be8;
+ color:#e4c691;
+ border:1px solid #9e815a;
+ padding:1px 4px;
+}
+.skill-key{left:2px;top:2px;border-radius:2px 2px 5px 2px}
+.skill-cooldown{right:1px;bottom:1px;border-radius:5px 2px 2px 2px}
+.skill-cooldown:empty{display:none}
+.skill-journal .skill-entry{
+ padding:10px 9px 10px 65px;
+ min-height:56px;
+ background:var(--skill-art) no-repeat 8px center/47px 47px,linear-gradient(100deg,#303647,#241f28);
+ border:1px solid #8b7358;
+ border-radius:4px;
+}

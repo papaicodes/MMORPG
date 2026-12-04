@@ -1,0 +1,4 @@
+# Estudo do guerreiro direcional
+A captura fornecida e o guia visual de Dunloc orientam a leitura de silhueta, escala e contraste (https://www.dunloc.online/en/guide). No código anterior, o corpo era espelhado, a orientação arredondada a oito índices e o canvas lógico de 150 × 150 também era a fonte física. Isso restringia tanto a rotação quanto o zoom. Aumentar o DPR do palco não recupera o detalhe da fonte.
+ 
+O novo desenho projeta juntas tridimensionais no plano da ilustração. A ordem dos membros depende do ângulo e as superfícies são construídas por curvas. O Forge rasteriza a receita na resolução de exportação. O jogo rasteriza o guerreiro em densidade 2. A referência de implementação de tamanho lógico e físico é CanvasSource na versão instalada de PixiJS. O restante do cenário continua no pipeline anterior. A troca de ordem dos braços e a pegada da espada precisam de revisão em movimento.

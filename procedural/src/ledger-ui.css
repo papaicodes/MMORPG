@@ -1,0 +1,110 @@
+#wardrobe.ledger,.rpg-dialog.ledger {
+ --panel-ink:#201f26;--panel-field:#2c2b36;--panel-edge:#987453;
+ --paper:#f5dec0;--muted:#c6ae99;--bright:#eac48f;--metal:#ae8259;
+ color:var(--paper);
+ font-family:Georgia,'Times New Roman',serif;
+ background:radial-gradient(ellipse at 0 0,#55404b60,transparent 48%),linear-gradient(142deg,#2b2c39,#201f29 63%,#272735);
+ border:1px solid #b28a63;
+ box-shadow:inset 0 0 0 3px #23232c,inset 0 0 0 4px #92725855,0 26px 90px #160f1bed;
+ border-radius:3px 16px 3px 16px;
+}
+#wardrobe.ledger{width:min(760px,95vw);padding:20px}
+.rpg-dialog.ledger{top:10%;width:min(560px,94vw);padding:20px}
+.chapter-heading{display:flex;align-items:center;gap:13px;margin:0 0 15px;padding:0 0 11px;border-bottom:1px solid #ab875955}
+.chapter-heading img{width:54px;height:54px;object-fit:contain}
+.ledger .chapter-heading h2,#wardrobe.ledger h2{margin:2px 0 0;font:normal clamp(23px,3vw,33px) Georgia;color:var(--paper);border:0;padding:0;text-shadow:0 2px #160f1b}
+.chapter-heading small{font:600 10px Georgia;letter-spacing:.13em;text-transform:uppercase;color:#c5a18b}
+.ledger button,.ledger select,#wardrobe.ledger button{font:inherit;color:inherit}
+.ledger button:focus-visible,.ledger select:focus-visible{outline:2px solid #f5cd91;outline-offset:2px}
+.ledger button:disabled{cursor:default;opacity:.53}
+.ledger .chapter-primary,.ledger .chapter-secondary,#wardrobe.ledger .chapter-primary,#wardrobe.ledger .chapter-secondary{
+ padding:7px 12px;border:1px solid #b38a60;border-radius:3px 8px 3px 8px;color:#f5dfbf;background:linear-gradient(140deg,#725140,#523540)
+}
+.ledger .chapter-secondary,#wardrobe.ledger .chapter-secondary{background:#373441;border-color:#86694e;color:#e2c6a9}
+.chapter-actions{margin-top:14px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.ledger .chapter-primary:not(:disabled):hover,.ledger .chapter-secondary:hover{filter:brightness(1.25)}
+.ledger-nav{display:flex;gap:5px;margin-bottom:12px}
+#wardrobe.ledger .ledger-nav button{padding:7px 11px;background:#292a37;color:#e9cba6;border:1px solid #6e5b55;border-radius:5px 8px 0 0}
+#wardrobe.ledger .ledger-nav .current{background:#543946;border-color:#c0976f;box-shadow:inset 0 -2px #c5a274}
+.ledger-nav [data-close]{margin-left:auto}
+.pack-layout{display:grid;grid-template-columns:minmax(310px,1.6fr) minmax(200px,1fr);gap:15px}
+.ledger .cells{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-self:start}
+#wardrobe.ledger .cells button,#wardrobe.ledger .gear-slot{background:radial-gradient(ellipse at 35% 21%,#5e4d5c99,#262733 69%);border:1px solid #716264;border-radius:2px 8px 3px 4px;box-shadow:inset 1px 1px #aa908542;}
+#wardrobe.ledger .cells button{min-height:41px;height:auto;aspect-ratio:1;min-width:0;padding:2px}
+#wardrobe.ledger .cells img{width:100%;height:100%;object-fit:contain;max-height:39px}
+#wardrobe.ledger .cells button[draggable="true"]{background:radial-gradient(ellipse at 35% 20%,#5a4a53,#292a37 71%);border-color:#a08468}
+#wardrobe.ledger .cells .chosen{outline:1px solid #e6bd7e;background:radial-gradient(ellipse at 35% 15%,#76535a,#493446 67%)}
+.ledger .detail{align-self:stretch;padding:13px;border:1px solid #866e635f;background:linear-gradient(158deg,#3f3746,#252733);border-radius:2px 12px 3px 12px;line-height:1.42}
+.ledger .detail img{width:48px;height:48px;float:left;margin:0 8px 0 0}
+.ledger .detail > strong{color:#ffdca9;display:block;line-height:1.1}
+.ledger .detail > small{font-size:11px;color:#d1b69f}
+.ledger .detail dl{display:grid;grid-template-columns:1fr auto;gap:3px 7px;margin:9px 0;font-size:12px}
+.ledger .detail dl dd{margin:0;color:#f4d099}
+.ledger .detail .loss{color:#f1a99d}
+.ledger .detail .gain{color:#c5d49d}
+.ledger .detail p{font-size:13px;color:#debfaa}
+.ledger .blueprint-stats{margin:1px 0 14px}
+.ledger .paper{grid-template-columns:1fr minmax(130px,43%) 1fr;min-height:220px;background:radial-gradient(ellipse at 50% 44%,#54716b7d,#26303d 55%,#222430 80%);border:1px solid #a38a706d;border-radius:3px 15px}
+.ledger .paper canvas{max-height:225px;object-fit:contain}
+#wardrobe.ledger .gear-slot{height:38px;margin:4px;width:calc(100% - 8px);display:flex;align-items:center;gap:4px;padding:2px 4px}
+.ledger .gear-slot small{font:11px Georgia;color:#e2c5a7}
+.ledger .gear-slot span{width:30px;text-align:center;color:#af9173}
+.ledger .numbers{gap:4px 7px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ledger .numbers span{padding:5px 7px;background:#292b39;border-left:2px solid #ab825b}
+.ledger .numbers strong{display:block;color:#f4d7a9;margin-top:2px}
+.ledger .quest-sheet,.ledger .skill-entry,.ledger .speech-sheet{margin:0 0 8px;padding:10px 13px;border:1px solid #90736364;border-left:3px solid #ad825e;background:linear-gradient(115deg,#3c3645,#272b37);border-radius:2px 10px 2px 7px}
+.ledger .quest-sheet h3,.ledger .skill-entry h3{font:normal 19px Georgia;color:#f3d3a2;margin:3px 0}
+.ledger .quest-sheet p,.ledger .speech-sheet p,.ledger .skill-entry p{margin:5px 0;color:#daccc2;font:14px/1.44 Georgia}
+.ledger .quest-sheet small,.ledger .skill-entry small{color:#e1bc89;font-size:11px}
+.ledger .quest-sheet[data-state="Bloqueada"]{border-left-color:#6b646a;background:#2c2d3a;filter:saturate(.53)}
+.ledger .quest-sheet[data-state="Concluída"]{border-left-color:#97a268}
+.ledger .quest-sheet .chapter-tag,.ledger .skill-entry .chapter-tag{float:right;color:#f0d9b1;background:#272431;border:1px solid #81644a;border-radius:2px 6px;padding:2px 5px;font-size:10px}
+.ledger .quest-sheet progress{display:block;width:100%;height:8px;margin:8px 0;accent-color:#c69a63}
+.ledger .skill-entry{display:grid;grid-template-columns:49px minmax(0,1fr) auto;align-items:center;gap:11px}
+.ledger .skill-entry img{width:46px;height:46px;filter:drop-shadow(0 2px 3px #211b25)}
+.ledger .skill-entry select{display:block;color:#e8ca9f;background:#373040;border:1px solid #987454;border-radius:3px;padding:5px 6px}
+@media(max-width:590px){
+ #wardrobe.ledger{padding:12px}
+ .pack-layout{grid-template-columns:1fr}
+ .ledger .cells button{min-height:31px}
+ .ledger .skill-entry{grid-template-columns:36px 1fr;gap:6px}
+ .ledger .skill-entry img{width:34px;height:34px}
+ .ledger .skill-entry > :last-child:not(div){grid-column:2;justify-self:start}
+}
+
+.ledger.skill-journal .skill-entry{background:linear-gradient(115deg,#3c3645,#272b37)}
+.ledger .speech-sheet{font:15px/1.55 Georgia}
+.ledger .speech-sheet p:first-letter{color:#f4cf9a;font-size:23px}
+.ledger .chapter-heading>div{min-width:0}
+.ledger .chapter-heading img{flex:none}
+
+/* Shared chapter palette carried through to the persistent HUD. */
+body>aside,#target,#region,body>footer{
+ background:linear-gradient(133deg,#37333ded,#232531ed 70%,#282934ef);
+ border-color:#a58261;
+ color:#efd8b8;
+}
+body>aside{
+ min-height:112px;padding-top:10px;padding-bottom:10px;box-shadow:inset 0 0 0 2px #292532,0 8px 28px #201719a1;
+}
+#target{padding:8px 14px}
+body>footer{padding-top:6px;padding-bottom:5px}
+#actions button{background:linear-gradient(155deg,#4b404e,#322b39);border-color:#94745a}
+footer>.skill-ribbon:first-child button{
+ background-image:var(--skill-art,none),linear-gradient(145deg,#544a5a,#262b37 72%);
+ box-shadow:inset 1px 1px #ac8767aa,0 2px 6px #211b25;
+}
+@media(max-width:900px){
+ body>aside{width:205px;min-height:96px;padding-left:49px}
+ #portrait{width:54px;height:54px;left:-14px}
+}
+@media(max-width:575px){
+ body>aside{left:13px;top:9px;width:156px;padding-left:28px;padding-right:9px;min-height:79px}
+ #portrait{width:40px;height:40px;left:-16px}
+ #region{max-width:40vw;font-size:11px}
+ body>footer{padding:4px}
+ footer>.skill-ribbon:first-child{gap:1px}
+ footer>.skill-ribbon:first-child button{min-width:0;width:min(36px,10vw);height:min(36px,10vw)}
+ #actions{display:flex;justify-content:center;flex-wrap:wrap}
+ #actions button{min-width:0;padding:4px}
+}

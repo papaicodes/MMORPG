@@ -1,0 +1,10 @@
+import {path,line,oval,rng,type Pen} from '../art'
+import {layer} from './layers'
+import {palette} from './house'
+export function ground(c:Pen,seed:number,kind:'street'|'garden'){const r=rng(seed+99)
+ layer(c,'solo',()=>{path(c,'M-60 0L0 -30L60 0L0 30Z',kind==='street'?'#847d6c':'#879653','',0)})
+ c.save();c.transform(1,.5,-1,.5,0,-30);c.beginPath();c.rect(0,0,60,60);c.clip()
+ if(kind==='street')layer(c,'paralelepípedos',()=>{for(let j=0;j<10;j++){let x=-r()*9-(j%3)*2;while(x<60){const width=8+r()*8,y=j*6+(r()-.5)*1.4;path(c,'M'+(x+1)+' '+y+'l'+(width-2)+' '+(r()-.5)+' .8 1 -.5 3.8 -1 1 -'+(width-2.5)+' -.3 -.7 -1Z',palette.stone[Math.floor(r()*3)],'#625e53a8',.6);line(c,'M'+(x+2)+' '+(y+1)+'l'+(width-4)+' -.4','#dbd5b675',.7);x+=width}}for(let i=0;i<18;i++){const x=r()*60,y=r()*60;oval(c,x,y,1+r()*1.6,.7,i%3?'#70695255':'#d6c59b85')}})
+ else layer(c,'relva',()=>{for(let i=0;i<320;i++){const x=r()*60,y=r()*60,e=y>54+Math.sin(x*.16)*5+r()*3;c.fillStyle=e?'#99985e':['#778851','#92a15e','#78874e','#a8ab72'][i%4];c.fillRect(x,y,2+r()*1.5,.85);if(!e&&i%11===0)line(c,'M'+x+' '+y+'l-1 -3m1 3l2 -3','#596f42',.8)}for(let i=0;i<10;i++){const x=r()*60,y=r()*60;path(c,'M'+x+' '+y+'q-2 -3 -4 -2q2 4 4 2q2 -5 5 -4q-2 4 -5 4Z','#647d46');if(i%3===0)oval(c,x,y-3,1.3,1,'#d9c99f')}});c.restore()}
+export function fence(c:Pen){for(const h of [-13,-5])layer(c,'travessas',()=>{path(c,'M-29 '+(h-14)+'l59 29v4l-59 -29Z','#8f7150');line(c,'M-28 '+(h-13)+'l57 28','#b9a17a',.85)});layer(c,'estacas',()=>{for(let i=0;i<9;i++){const x=i*7-28,y=x*.5;path(c,'M'+x+' '+y+'v-23l2 -4 2 5v24Z',i%2?'#705c42':'#806a4a');line(c,'M'+(x+1)+' '+(y-22)+'v18','#b09668',.7);oval(c,x+2,y-4,1,.7,'#443b31')}})}
+export function herb(c:Pen,seed:number){const r=rng(seed+7);layer(c,'folhas',()=>{for(let i=0;i<36;i++){const x=r()*31-15,y=r()*8;path(c,'M'+x+' '+y+'q-6 -5 -4 -10q5 2 4 10Z',palette.grass[i%2],'#5c7340',.5)}});layer(c,'flores',()=>{for(let i=0;i<9;i++)oval(c,r()*24-12,-3-r()*6,1.2,1,['#b791a1','#dac4a2'][i%2])})}
