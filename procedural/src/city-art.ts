@@ -31,7 +31,7 @@ function turret(c:Pen,x:number,y:number,h:number){c.save();c.translate(x,y);oval
 export function architecture(s:Site){const k=s.kind
  if(k==='portal')return graphic('reforged/portal',220,220,c=>{c.translate(110,201);gatePortal(c)},2)
  if(fieldObjects.some(id=>id===k))return graphic('oficina/'+k+s.seed,220,220,c=>{c.translate(110,201);fixture(c,k,s.seed)},1.5)
- if(designs[k])return graphic('facade/'+k+s.seed,320,288,c=>{c.translate(160,236);quarterHouse(c,k,s.seed)},1.5)
+ if(designs[k])return graphic('facade/'+k+s.seed,384,348,c=>{c.translate(192,286);quarterHouse(c,k,s.seed)},1.5)
  if(k==='tree'||k==='fountain')return graphic('garden/'+k+s.seed,220,220,c=>{c.translate(110,201);if(k==='tree')woodland(c,s.seed);else crown(c)},2)
  if(k==='lodge')return graphic('townhouse/'+s.seed,220,220,c=>{c.translate(110,190);c.scale(1.15,1.15);house(c,s.seed,s.seed%3?'slate':'clay')})
  if(['market','lodge','warehouse','shop','arms','defense','forge'].includes(k)&&k!=='forge'&&k!=='arms'&&k!=='defense')return decor({kind:k==='market'?'stall':k==='warehouse'?'barn':'house',x:0,y:0,seed:s.seed})
