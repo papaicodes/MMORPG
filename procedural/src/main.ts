@@ -77,15 +77,14 @@ let acc=0
 let renderedHeading=hero.dir, stridePhase=0
 let previousHeroPosition=iso(hero.x,hero.y)
 const prevCoords=entities.map(e=>({x:e.x,y:e.y}))
-const entityVisuals=entities.map(e=>({heading:e.dir,phase:0}))
+const entityVisuals=entities.map(e=>({heading:e.dir,phase:0,flash:0,shakeX:0,shakeY:0}))
 
 function warriorVisualFrame(dt:number,rx:number,ry:number){
  const next=iso(rx,ry),dx=next.x-previousHeroPosition.x,dy=next.y-previousHeroPosition.y
  previousHeroPosition=next
  const moving=hero.state==='walk'||hero.state==='run'
  const turn=((hero.dir-renderedHeading+12)%8)-4
- if(hero.duration)renderedHeading=hero.dir
- else renderedHeading=(renderedHeading+turn*(1-Math.exp(-dt*15))+8)%8
+ renderedHeading=(renderedHeading+turn*(1-Math.exp(-dt*(hero.duration?28:15)))+8)%8
  const direction=(Math.round(renderedHeading*4)%32)/4
  if(hero.duration){
   const progress=Math.min(1,hero.time/(hero.state==='dead'?.7:hero.duration))
@@ -137,8 +136,16 @@ app.ticker.add(t=>{const dt=Math.min(.12,t.deltaMS/1000);
  const heroVisual=warriorVisualFrame(dt,heroRX,heroRY)
  for(const [i,e] of entities.entries()){
   const rx=prevCoords[i].x+(e.x-prevCoords[i].x)*alpha,ry=prevCoords[i].y+(e.y-prevCoords[i].y)*alpha
-  const v=iso(rx,ry),s=bodies[i]
-  if(s.x!==v.x||s.y!==v.y)s.position.set(v.x,v.y)
+  const v=iso(rx,ry),s=bodies[i],vis=entityVisuals[i]
+  if(vis.flash>0){
+   vis.flash=Math.max(0,vis.flash-dt)
+   const damp=vis.flash/.16
+   s.tint=vis.flash>.07?0xffcab4:0xffffff
+   s.position.set(v.x+vis.shakeX*damp,v.y+vis.shakeY*damp)
+  }else{
+   if(s.tint!==0xffffff)s.tint=0xffffff
+   if(s.x!==v.x||s.y!==v.y)s.position.set(v.x,v.y)
+  }
   if(s.zIndex!==v.y)s.zIndex=v.y
   const inView=Math.abs(v.x-camera.x)<app.screen.width/(2*zoom)+80&&Math.abs(v.y-camera.y)<app.screen.height/(2*zoom)+130
   if(s.visible!==inView)s.visible=inView
@@ -153,7 +160,7 @@ app.ticker.add(t=>{const dt=Math.min(.12,t.deltaMS/1000);
  const target=world.target;ring.visible=!!target?.hp;if(target){const ti=entities.indexOf(target);const trX=ti>=0?prevCoords[ti].x+(target.x-prevCoords[ti].x)*alpha:target.x;const trY=ti>=0?prevCoords[ti].y+(target.y-prevCoords[ti].y)*alpha:target.y;const v=iso(trX,trY);ring.position.set(v.x,v.y);ring.zIndex=v.y-.1}
  if(farm){for(let i=0;i<Math.max(drops.length,sacks.length);i++){const d=drops[i];if(!sacks[i]){sacks[i]=new Sprite(sack());sacks[i].anchor.set(.5,.8);objects.addChild(sacks[i])}const s=sacks[i];s.visible=!!d;if(d){const v=iso(d.x,d.y);s.position.set(v.x,v.y);s.zIndex=v.y+.1}}}
  for(const g of effectPool)if(g.visible){g.scale.x=g.scale.y=g.scale.x+dt*4;g.alpha-=dt*3;if(g.alpha<=0)g.visible=false}
- for(const d of world.damage.splice(0)){const f=floats[next++%floats.length],v=iso(d.e.x,d.e.y);const g=sparks[spark++%sparks.length];g.texture=combatMark(d.critical?'critical':'cut');g.position.set(v.x,v.y-18);g.scale.set(d.critical?.85:.62);g.alpha=1;g.visible=true;g.zIndex=v.y+3;if(d.effect!=='cut'){const w=waves[wave++%waves.length];w.texture=combatMark(d.effect==='spin'?'spin':d.effect==='charge'?'charge':'heavy');w.position.set(v.x,v.y);w.scale.set(d.effect==='spin'?1.4:.75);w.visible=true;w.alpha=.85;w.zIndex=v.y+1}f.text=(d.critical?'Crítico −':'−')+d.n;f.position.set(v.x,v.y-44);f.alpha=1;f.visible=true;f.zIndex=10000}for(const f of floats)if(f.visible){f.y-=dt*23;f.alpha-=dt;if(f.alpha<=0)f.visible=false}
+ for(const d of world.damage.splice(0)){const f=floats[next++%floats.length],v=iso(d.e.x,d.e.y),ei=entities.indexOf(d.e);if(ei>=0){const vis=entityVisuals[ei];vis.flash=d.critical?.2:.14;const hv=iso(hero.x,hero.y),ddx=v.x-hv.x,ddy=v.y-hv.y,dl=Math.hypot(ddx,ddy)||1;vis.shakeX=(d.e===hero?(Math.random()-.5)*8:(ddx/dl)*(d.critical?7:4.5));vis.shakeY=(d.e===hero?-2:(ddy/dl)*(d.critical?4:2.5))}const g=sparks[spark++%sparks.length];g.texture=combatMark(d.critical?'critical':'cut');g.position.set(v.x,v.y-18);g.rotation=(d.e===hero?-.2:.15)+(Math.random()-.5)*.28;g.scale.set(d.critical?.9:.66);g.alpha=1;g.visible=true;g.zIndex=v.y+3;if(d.effect!=='cut'){const w=waves[wave++%waves.length];w.texture=combatMark(d.effect==='spin'?'spin':d.effect==='charge'?'charge':'heavy');w.position.set(v.x,v.y);w.scale.set(d.effect==='spin'?1.4:.78);w.visible=true;w.alpha=.88;w.zIndex=v.y+1}f.text=(d.critical?'Crítico −':'−')+d.n;f.position.set(v.x,v.y-44);f.alpha=1;f.visible=true;f.zIndex=10000}for(const f of floats)if(f.visible){f.y-=dt*23;f.alpha-=dt;if(f.alpha<=0)f.visible=false}
  ripples.visible=!farm;ripples.alpha=.38+.18*Math.sin(hero.time);ripples.x=2*Math.sin(performance.now()*.0008);battle.update();wardrobeUI.update();map(hero.x,hero.y);const hp=el('hp') as HTMLMeterElement;if(hp.max!==hero.max)hp.max=hero.max;if(hp.value!==hero.hp)hp.value=hero.hp
  updateLabel('place',farm?'Fazenda Gurgel':'Burgo · '+district(hero.x,hero.y))
  if(!farm)updateLabel('quest','Capital de Valen')
