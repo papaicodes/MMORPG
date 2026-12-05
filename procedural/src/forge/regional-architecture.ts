@@ -1,4 +1,4 @@
-import {grad,line,path,type Pen} from '../art'
+import {grad,line,oval,path,type Pen} from '../art'
 import {layer} from './layers'
 
 export function gatePortal(c:Pen){
@@ -30,53 +30,149 @@ export function gatePortal(c:Pen){
 }
 
 export function threshingBarn(c:Pen,open:boolean){
- layer(c,'Sombra',()=>path(c,'M-101 -14l112 52 104 -46 49 -24 -19 -6 -64 17 -110 -3Z','#43392d45','',0))
- layer(c,'Fundação e piso',()=>path(c,'M-101 -16l110 51 102 -47 -107 -49Z','#918571'))
- layer(c,'Tábuas e esteios',()=>{
-  path(c,'M-99 -16v-77L10 -43v78Z',grad(c,-100,10,34,'#c49e69','#8d603e','#785339'))
-  path(c,'M10 35v-78l101 -47v78Z','#684a37')
-  for(let i=0;i<=12;i++){
-   const x=-99+i*9,y=-93+i*4.13
-   line(c,'M'+x+' '+y+'v75',i%3?'#644733':'#c99a62',i%3?.8:1.35)
-  }
-  for(let i=1;i<16;i++){
-   const x=10+i*6,y=35-i*2.79
-   line(c,'M'+x+' '+y+'v-77',i%2?'#886448':'#50392d',.7)
-   line(c,'M'+(x-1)+' '+(y-16)+'q2 -8 1 -21','#c0936655',.9)
-  }
-  path(c,'M15 29l92 -42v6L15 36Z','#a48f70')
-  for(let i=0;i<7;i++)line(c,'M'+(16+i*13)+' '+(29-i*5.9)+'v5','#605c51',.9)
-  for(const x of [36,78]){
-   const y=35-(x-10)*.46
-   path(c,'M'+x+' '+(y-36)+'v-18l17 -8v18Z','#392d2a')
-   line(c,'M'+(x-2)+' '+(y-35)+'l21 -10','#c09165',2)
-   for(let i=4;i<=12;i+=4)line(c,'M'+(x+i)+' '+(y-38-i*.46)+'v-15','#836043',1)
-  }
-  for(const [x,y] of [[-99,-16],[-67,-1],[-28,17],[10,35],[51,16],[111,-12]])line(c,'M'+x+' '+y+'v-78','#563e31',4)
+ const ink='#3a2b22'
+ layer(c,'Sombra',()=>path(c,'M-112 -14l124 58 114 -50 54 -26 -20 -8 -70 18 -120 -3Z','#3c33274a','',0))
+ layer(c,'Fundação e piso',()=>{
+  path(c,'M-110 -17l120 55 112 -51 -118 -53Z','#978a75',ink,1.1)
+  // Stone plinth foundation courses along bottom
+  path(c,'M-108 -16v-8L11 31v8Z','#7d7362',ink,.8)
+  path(c,'M11 39v-8l110 -51v8Z','#685f51',ink,.8)
  })
- layer(c,'Acesso e carga',()=>{
-  path(c,'M-70 -2v-43l61 28v43Z',open?'#3f3028':'#805234')
+ layer(c,'Tábuas e esteios',()=>{
+  // Front sunny wall (left) & shaded gable wall (right)
+  path(c,'M-108 -23v-82L11 -50v82Z',grad(c,-110,12,38,'#cfa872','#966844','#7c5539'),ink,1.1)
+  path(c,'M11 32v-82l110 -51v82Z',grad(c,11,121,0,'#7c5940','#644633'),ink,1.1)
+  // Vertical planks with hand-painted woodgrain
+  for(let i=0;i<=13;i++){
+   const x=-108+i*9.15, y=-105+i*4.22
+   line(c,'M'+x+' '+y+'v81',i%3?'#624532':'#d6a76c',i%3?.8:1.35)
+  }
+  for(let i=1;i<18;i++){
+   const x=11+i*6.1, y=32-i*2.83
+   line(c,'M'+x+' '+y+'v-81',i%2?'#8c6749':'#4d372a',.75)
+   line(c,'M'+(x-1)+' '+(y-18)+'q2 -8 1 -22','#c6996955',.9)
+  }
+  // Eaves cast shadow under roof overhang
+  path(c,'M-108 -105L11 -50v10L-108 -95Z','#2d201846','',0)
+  path(c,'M11 -50l110 -51v10L11 -40Z','#24191340','',0)
+  // Side stone base plinth trim
+  path(c,'M16 26l100 -46v7L16 33Z','#a79374',ink,.7)
+  for(let i=0;i<8;i++)line(c,'M'+(18+i*13)+' '+(26-i*5.95)+'v6','#5e594d',.9)
+  // Warm illuminated side barn windows with wooden mullions & cross-bars
+  for(const x of [38,83]){
+   const y=32-(x-11)*.464
+   path(c,'M'+x+' '+(y-38)+'v-20l20 -9v20Z',grad(c,x,x+20,y-48,'#f7cf7e','#b87537','#492e1d'),ink,1)
+   // Hay / beams glimpsed inside side window
+   path(c,'M'+(x+2)+' '+(y-40)+'l16 -7v-5l-16 7Z','#d9b15e88','',0)
+   line(c,'M'+(x-2)+' '+(y-37)+'l24 -11','#c8996b',2.2)
+   for(let i=5;i<=15;i+=5)line(c,'M'+(x+i)+' '+(y-40-i*.46)+'v-17','#684933',1.1)
+  }
+  // Heavy vertical timber posts
+  for(const [x,y] of [[-108,-23],[-73,-7],[-31,13],[11,32],[58,10],[121,-19]])line(c,'M'+x+' '+y+'v-82','#523a2c',4.3)
+ })
+ layer(c,'Acesso e interior do celeiro',()=>{
+  // Large wide barn bay (isometric front plane)
+  const bx=-80, by=-6, bw=74, bh=54
+  const openingPath=`M${bx} ${by}v-${bh}l${bw} ${bw*.464}v${bh}Z`
   if(open){
-   path(c,'M-49 7v-15l24 11v15Z','#b39258')
-   for(let j=0;j<6;j++)line(c,'M'+(-47+j*4)+' '+(-6+j*1.82)+'v13','#d3af66',.8)
-   line(c,'M-59 -5l30 14','#cfb179',2)
+   // Deep rich warmly lit barn interior!
+   path(c,openingPath,grad(c,bx,bx+bw,by-bh,'#352319','#5a3a24','#2c1d15'),ink,1.35)
+   c.save();c.clip(new Path2D(openingPath))
+   // Perspective interior plank & straw-strewn floor
+   path(c,`M${bx} ${by}l${bw} ${bw*.464} 0 -18 -${bw} -${bw*.464}Z`,grad(c,bx,bx+bw,by,'#8d6942','#b88c52','#694b30'),'',0)
+   // Interior timber stalls & roof truss beams receding inward
+   for(let i=1;i<4;i++){
+    const px=bx+i*18, py=by+i*8.4
+    line(c,`M${px} ${py-8}v-${bh}`,'#493121',2.6)
+   }
+   line(c,`M${bx} ${by-bh+10}l${bw} ${bw*.464}`,'#4f3524',3.2)
+   // Hanging warm barn lantern casting golden pool over hay & sacks
+   const lx=bx+bw*.48, ly=by-bh+22+bw*.22
+   line(c,`M${lx} ${ly-14}v12`,'#3a291f',1.2)
+   oval(c,lx,ly,3.8,4.2,'#fff3bd')
+   oval(c,lx,ly+2,24,18,'#ffcb6336')
+   // Layered golden hay bales stacked inside
+   path(c,`M${bx+10} ${by-4}v-18l24 11v18Z`,'#c99f54',ink,.9)
+   path(c,`M${bx+10} ${by-22}l11 -6 24 11 -11 6Z`,'#e2bc6f',ink,.8)
+   for(let j=0;j<6;j++)line(c,`M${bx+13+j*3.8} ${by-20+j*1.75}v16`,'#a67d38',.85)
+   // Second bale stacked atop
+   path(c,`M${bx+16} ${by-20}v-13l18 8.5v13Z`,'#d6ad5e',ink,.85)
+   path(c,`M${bx+16} ${by-33}l9 -5 18 8.5 -9 5Z`,'#edd085',ink,.75)
+   // Grain sacks & oak barrel on right inside bay
+   oval(c,bx+52,by+12,7.5,8.5,'#cbb382')
+   oval(c,bx+60,by+17,7,8,'#d7c294')
+   path(c,`M${bx+41} ${by+12}v-15q5 -3 10 0v15q-5 3 -10 0Z`,'#845a38',ink,.85)
+   line(c,`M${bx+41} ${by+2}q5 2 10 0M${bx+41} ${by+7}q5 2 10 0`,'#3d3d3b',1.2)
+   // Wooden pitchfork leaning against hay
+   line(c,`M${bx+37} ${by+9}l6 -28`,'#6e4e32',1.6)
+   line(c,`M${bx+41} ${by-19}l4 -6m-2 6l1 -7m2 7l4 -5`,'#8b9296',1.1)
+   c.restore()
+   // Warm golden light spilling onto barnyard floor outside
+   path(c,`M${bx} ${by}l${bw} ${bw*.464} -14 14 -${bw} -${bw*.464}Z`,'#ffcf6e26','',0)
+   // Heavy double barn doors swung wide open outward with iron strap hinges!
+   path(c,`M${bx} ${by}v-${bh}l-18 11v${bh}Z`,'#825636',ink,1.1)
+   line(c,`M${bx} ${by-bh}l-18 ${bh+11}M${bx} ${by}l-18 -${bh-11}`,'#543722',2)
+   line(c,`M${bx} ${by-bh*.75}l-15 9M${bx} ${by-bh*.25}l-15 9`,'#343534',2.1)
+   path(c,`M${bx+bw} ${by+bw*.464}v-${bh}l15 -9v${bh}Z`,'#6c462c',ink,1.1)
+   line(c,`M${bx+bw} ${by+bw*.464-bh}l15 ${bh-9}`,'#472e1c',2)
+   line(c,`M${bx+bw} ${by+bw*.464-bh*.75}l13 -7.5M${bx+bw} ${by+bw*.464-bh*.25}l13 -7.5`,'#343534',2)
   }else{
-   for(let j=0;j<8;j++)line(c,'M'+(-67+j*7.5)+' '+(-43+j*3.45)+'v42','#563e31',.9)
-   line(c,'M-69 -2l60 -14M-69 -42l60 68','#b38455',3)
+   // Closed reinforced double barn doors with X-bracing, iron hinges & hanging exterior lantern
+   path(c,openingPath,'#855636',ink,1.2)
+   for(let j=0;j<10;j++)line(c,`M${bx+3+j*7.2} ${by-bh+j*3.35}v${bh}`,'#563b2a',.9)
+   line(c,`M${bx+bw*.5} ${by+bw*.232-bh}v${bh}`,'#3e291e',2.2)
+   line(c,`M${bx} ${by}l${bw*.5} ${bw*.232-bh}M${bx} ${by-bh}l${bw*.5} ${bw*.232+bh}`,'#b98958',2.8)
+   line(c,`M${bx+bw*.5} ${by+bw*.232}l${bw*.5} ${bw*.232-bh}M${bx+bw*.5} ${by+bw*.232-bh}l${bw*.5} ${bw*.232+bh}`,'#b98958',2.8)
+   for(const fy of [-bh*.72,-bh*.26]){
+    line(c,`M${bx} ${by+fy}l12 5.5M${bx+bw} ${by+bw*.464+fy}l-12 -5.5`,'#353635',2.3)
+   }
+   // Warm lantern above closed portal
+   oval(c,bx+bw*.5,by+bw*.232-bh-6,3.5,4,'#ffe79e')
+   oval(c,bx+bw*.5,by+bw*.232-bh-6,11,9,'#ffcb6134')
   }
  })
  layer(c,'Cobertura de madeira fendilhada',()=>{
-  path(c,'M-105 -92l51 -66 113 52 -46 67Z','#806c4d')
-  path(c,'M13 -39l46 -67 56 16Z','#a27c54')
-  for(let row=0;row<10;row++){
-   const x=-104+row*5,y=-92-row*6.5
-   line(c,'M'+x+' '+y+'l115 53','#624d39',1.3)
-   for(let col=0;col<10;col++){
-    const a=x+col*11+(row%2?5:0)
-    line(c,'M'+a+' '+(y+(a-x)*.46)+'l4 -5',col%3?'#ab9066':'#c2a378',.8)
+  path(c,'M-116 -104l57 -73 125 57 -51 74Z','#846d4c',ink,1.2)
+  path(c,'M15 -46l51 -74 62 20Z','#9b744c',ink,1.15)
+  for(let row=0;row<11;row++){
+   const x=-114+row*5.2, y=-104-row*6.7
+   line(c,'M'+x+' '+y+'l126 58','#5e4834',1.3)
+   for(let col=0;col<11;col++){
+    const a=x+col*11.2+(row%2?5:0)
+    line(c,'M'+a+' '+(y+(a-x)*.46)+'l4.5 -5.5',col%3?'#b5986c':'#cca97b',.85)
    }
   }
-  line(c,'M-53 -158l112 52 55 16M-104 -91l117 53','#584130',3.2)
+  // Ridge cap & heavy roof vergeboards
+  line(c,'M-59 -177l125 57 62 20M-116 -104l131 58','#4e3828',3.8)
+  line(c,'M-58 -178.5l124 56.5','#dec19377',1.2)
+ })
+ layer(c,'Frontão e sótão de feno',()=>{
+  // Gable triangle (right wall) drawn OVER roof base with timber planks, open hayloft window & hoist pulley beam!
+  const gablePath='M15 -46L66 -120L128 -100Z'
+  c.save();c.clip(new Path2D(gablePath))
+  for(let i=1;i<12;i++){
+   const gx=15+i*9.8
+   line(c,'M'+gx+' -45V-122','#6b4c32',.88)
+   line(c,'M'+(gx+1.5)+' -48V-118','#c59b6a48',.7)
+  }
+  // Eaves cast shadow along upper diagonal gable edges
+  line(c,'M15 -46L66 -120L128 -100','#34241955',5.5)
+  c.restore()
+  // Open hayloft door with golden hay bales peeking out
+  path(c,'M60 -68v-21l18 -8.2v21Z','#3a261a',ink,1)
+  path(c,'M62 -69l14 -6.4v-8.5l-14 6.4Z','#dfb760','',0)
+  line(c,'M62 -73l14 -6.4M66 -70v-8M72 -73v-8','#b68a3d',.8)
+  // Timber sill & frame around hayloft
+  line(c,'M58 -67l22 -10','#543a29',2.2)
+  // Hoist beam jutting out above loft + iron pulley wheel + hanging rope
+  line(c,'M66 -102l16 7.2','#4e3626',3.4)
+  line(c,'M66 -95l10 -4','#5e412e',1.8)
+  oval(c,80,-94,3.1,3.1,'#3f3d3b')
+  oval(c,80,-94,1.1,1.1,'#8f8b85')
+  line(c,'M80 -91v29','#ccb07a',1.35)
+  // Heavy gable tie beam & vergeboards
+  line(c,'M15 -46L128 -100','#543a29',3.2)
+  line(c,'M15 -46L66 -120L128 -100','#4e3828',2.8)
  })
 }
 
