@@ -12,7 +12,9 @@ export const people={
  farmer:{coat:'#927954',trim:'#c7ae7e',hair:'#7f6751',armor:false}}
 export type Role=keyof typeof people|'pig'|'wolf'|'boar'
 const recentWarriorFrames=new Set<string>()
-const warriorFrameBudget=112
+const warriorFrameBudget=144
+const recentActorFrames=new Set<string>()
+const actorFrameBudget=220
 
 export function actor(role:Role,dir:number,action:Action,frame:number,drawn:boolean,seed=0,profession=-1){
  const key=[role,profession,dir,action,frame,drawn,seed,role==='warrior'?equipmentKey():''].join('/')
@@ -22,6 +24,13 @@ export function actor(role:Role,dir:number,action:Action,frame:number,drawn:bool
   if(recentWarriorFrames.size>warriorFrameBudget){
    const oldest=recentWarriorFrames.values().next().value
    if(oldest!==undefined){recentWarriorFrames.delete(oldest);forgetGraphic(oldest)}
+  }
+ }else{
+  recentActorFrames.delete(key)
+  recentActorFrames.add(key)
+  if(recentActorFrames.size>actorFrameBudget){
+   const oldest=recentActorFrames.values().next().value
+   if(oldest!==undefined){recentActorFrames.delete(oldest);forgetGraphic(oldest)}
   }
  }
  return graphic(key,150,150,c=>{
