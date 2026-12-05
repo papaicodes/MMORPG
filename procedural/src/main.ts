@@ -47,7 +47,7 @@ function terrain(){const hw=app.screen.width/(2*zoom),hh=app.screen.height/zoom*
    }
   }}if(!chunk.visible)chunk.visible=true}
  for(const [key,chunk] of chunks){const visible=visibleChunks.get(key)===chunkEpoch;if(chunk.visible!==visible)chunk.visible=visible}
- const h=iso(hero.x,hero.y);for(const building of buildings){const {s,site}=building;s.visible=Math.abs(s.x-camera.x)<hw+250&&Math.abs(s.y-camera.y)<hh+450;if(s.visible&&!building.ready){s.texture=farm?ruralArt(site):architecture(site);s.anchor.set(.5,s.texture.width===320?236/288:201/220);building.ready=true
+ const h=iso(hero.x,hero.y);for(const building of buildings){const {s,site}=building;s.visible=Math.abs(s.x-camera.x)<hw+280&&Math.abs(s.y-camera.y)<hh+480;if(s.visible&&!building.ready){s.texture=farm?ruralArt(site):architecture(site);s.anchor.set(.5,s.texture.width===384?286/348:s.texture.width===320?236/288:201/220);building.ready=true
  const showcase=site.kind==='lodge'&&(farm?site.x===23&&site.y===39:site.x===33&&site.y===39)
  if(showcase)void Assets.load(new URL('./forge/game-art/solar.png',import.meta.url).href).then(texture=>{
   s.texture=texture
@@ -76,8 +76,11 @@ const updateLabel=(id:string,value:string)=>{const node=el(id);if(node.textConte
 let acc=0
 let renderedHeading=hero.dir, stridePhase=0
 let previousHeroPosition=iso(hero.x,hero.y)
-function warriorVisualFrame(dt:number){
- const next=iso(hero.x,hero.y),dx=next.x-previousHeroPosition.x,dy=next.y-previousHeroPosition.y
+const prevCoords=entities.map(e=>({x:e.x,y:e.y}))
+const entityVisuals=entities.map(e=>({heading:e.dir,phase:0}))
+
+function warriorVisualFrame(dt:number,rx:number,ry:number){
+ const next=iso(rx,ry),dx=next.x-previousHeroPosition.x,dy=next.y-previousHeroPosition.y
  previousHeroPosition=next
  const moving=hero.state==='walk'||hero.state==='run'
  const turn=((hero.dir-renderedHeading+12)%8)-4
@@ -97,19 +100,57 @@ function warriorVisualFrame(dt:number){
   if(Math.hypot(dx,dy)<80)stridePhase=(stridePhase+advance)%1
   return {direction,frame:Math.floor(stridePhase*16)/2}
  }
- return {direction,frame:Math.floor(hero.time*2)%8}
+ return {direction,frame:Math.floor((hero.time*4)%16)/2}
 }
+
+function actorVisualFrame(index:number,dt:number){
+ const e=entities[index],vis=entityVisuals[index]
+ const turn=((e.dir-vis.heading+12)%8)-4
+ vis.heading=(vis.heading+turn*(1-Math.exp(-dt*(e.duration?22:11)))+8)%8
+ const direction=(Math.round(vis.heading*2)%16)/2
+ if(e.duration){
+  const progress=Math.min(1,e.time/(e.state==='dead'?.7:e.duration))
+  return {direction,frame:Math.round(14*progress)/2}
+ }
+ const rate=e.state==='run'?1.65:e.state==='walk'?1.05:.36
+ vis.phase=(vis.phase+dt*rate)%1
+ return {direction,frame:Math.floor(vis.phase*16)/2}
+}
+
 app.ticker.add(t=>{const dt=Math.min(.12,t.deltaMS/1000);
  const nextWaterTime=waterTime+dt
  if(Math.floor(nextWaterTime*6)!==Math.floor(waterTime*6)){
   const tex=waterShimmer[Math.floor(nextWaterTime*6)%waterShimmer.length]()
   for(const [chunk,sprites] of river)if(chunk.visible)for(const shimmer of sprites)shimmer.texture=tex
  }
- waterTime=nextWaterTime;acc+=dt;while(acc>=1/30){step(1/30,Number(keys.has('d'))-Number(keys.has('a')),Number(keys.has('s'))-Number(keys.has('w')),keys.has('shift'));acc-=1/30}
- const focus=iso(hero.x,hero.y),blend=1-Math.exp(-dt*8);camera.x+=(focus.x-camera.x)*blend;camera.y+=(focus.y-camera.y)*blend;stage.scale.set(zoom);stage.position.set(app.screen.width/2-camera.x*zoom,app.screen.height*.54-camera.y*zoom);terrain()
- const heroVisual=warriorVisualFrame(dt)
- for(const [i,e] of entities.entries()){const v=iso(e.x,e.y),s=bodies[i];if(s.x!==v.x||s.y!==v.y)s.position.set(v.x,v.y);if(s.zIndex!==v.y)s.zIndex=v.y;const inView=Math.abs(v.x-camera.x)<app.screen.width/(2*zoom)+80&&Math.abs(v.y-camera.y)<app.screen.height/(2*zoom)+130;if(s.visible!==inView)s.visible=inView;if(e.role==='farmer'&&s.children[0] instanceof Text){const label=(journal.accepted?(journal.count>=(current()?.count??Infinity)?'✓ ':''):'! ')+'Gurgel';if(s.children[0].text!==label)s.children[0].text=label}if(s.visible){const n=npcInfo(e);const frame=e===hero?heroVisual.frame:e.duration?Math.min(7,Math.floor(8*e.time/(e.state==='dead'?.7:e.duration))):Math.floor(e.time*(e.state==='run'?12:e.state==='walk'?8:2))%8;const texture=actor(e.role,e===hero?heroVisual.direction:e.dir,e.state,frame,e.drawn,wild(e.role)?Math.floor(e.sx)%4:0,n?.recipe??-1);if(s.texture!==texture)s.texture=texture}}
- const target=world.target;ring.visible=!!target?.hp;if(target){const v=iso(target.x,target.y);ring.position.set(v.x,v.y);ring.zIndex=v.y-.1}
+ waterTime=nextWaterTime;acc+=dt
+ while(acc>=1/30){
+  for(let i=0;i<entities.length;i++){prevCoords[i].x=entities[i].x;prevCoords[i].y=entities[i].y}
+  step(1/30,Number(keys.has('d'))-Number(keys.has('a')),Number(keys.has('s'))-Number(keys.has('w')),keys.has('shift'))
+  acc-=1/30
+ }
+ const alpha=Math.min(1,acc*30)
+ const heroIdx=entities.indexOf(hero)
+ const heroRX=prevCoords[heroIdx].x+(hero.x-prevCoords[heroIdx].x)*alpha
+ const heroRY=prevCoords[heroIdx].y+(hero.y-prevCoords[heroIdx].y)*alpha
+ const focus=iso(heroRX,heroRY),blend=1-Math.exp(-dt*10);camera.x+=(focus.x-camera.x)*blend;camera.y+=(focus.y-camera.y)*blend;stage.scale.set(zoom);stage.position.set(app.screen.width/2-camera.x*zoom,app.screen.height*.54-camera.y*zoom);terrain()
+ const heroVisual=warriorVisualFrame(dt,heroRX,heroRY)
+ for(const [i,e] of entities.entries()){
+  const rx=prevCoords[i].x+(e.x-prevCoords[i].x)*alpha,ry=prevCoords[i].y+(e.y-prevCoords[i].y)*alpha
+  const v=iso(rx,ry),s=bodies[i]
+  if(s.x!==v.x||s.y!==v.y)s.position.set(v.x,v.y)
+  if(s.zIndex!==v.y)s.zIndex=v.y
+  const inView=Math.abs(v.x-camera.x)<app.screen.width/(2*zoom)+80&&Math.abs(v.y-camera.y)<app.screen.height/(2*zoom)+130
+  if(s.visible!==inView)s.visible=inView
+  if(e.role==='farmer'&&s.children[0] instanceof Text){const label=(journal.accepted?(journal.count>=(current()?.count??Infinity)?'✓ ':''):'! ')+'Gurgel';if(s.children[0].text!==label)s.children[0].text=label}
+  if(s.visible){
+   const n=npcInfo(e)
+   const visual=e===hero?heroVisual:actorVisualFrame(i,dt)
+   const texture=actor(e.role,visual.direction,e.state,visual.frame,e.drawn,wild(e.role)?Math.floor(e.sx)%4:0,n?.recipe??-1)
+   if(s.texture!==texture)s.texture=texture
+  }
+ }
+ const target=world.target;ring.visible=!!target?.hp;if(target){const ti=entities.indexOf(target);const trX=ti>=0?prevCoords[ti].x+(target.x-prevCoords[ti].x)*alpha:target.x;const trY=ti>=0?prevCoords[ti].y+(target.y-prevCoords[ti].y)*alpha:target.y;const v=iso(trX,trY);ring.position.set(v.x,v.y);ring.zIndex=v.y-.1}
  if(farm){for(let i=0;i<Math.max(drops.length,sacks.length);i++){const d=drops[i];if(!sacks[i]){sacks[i]=new Sprite(sack());sacks[i].anchor.set(.5,.8);objects.addChild(sacks[i])}const s=sacks[i];s.visible=!!d;if(d){const v=iso(d.x,d.y);s.position.set(v.x,v.y);s.zIndex=v.y+.1}}}
  for(const g of effectPool)if(g.visible){g.scale.x=g.scale.y=g.scale.x+dt*4;g.alpha-=dt*3;if(g.alpha<=0)g.visible=false}
  for(const d of world.damage.splice(0)){const f=floats[next++%floats.length],v=iso(d.e.x,d.e.y);const g=sparks[spark++%sparks.length];g.texture=combatMark(d.critical?'critical':'cut');g.position.set(v.x,v.y-18);g.scale.set(d.critical?.85:.62);g.alpha=1;g.visible=true;g.zIndex=v.y+3;if(d.effect!=='cut'){const w=waves[wave++%waves.length];w.texture=combatMark(d.effect==='spin'?'spin':d.effect==='charge'?'charge':'heavy');w.position.set(v.x,v.y);w.scale.set(d.effect==='spin'?1.4:.75);w.visible=true;w.alpha=.85;w.zIndex=v.y+1}f.text=(d.critical?'Crítico −':'−')+d.n;f.position.set(v.x,v.y-44);f.alpha=1;f.visible=true;f.zIndex=10000}for(const f of floats)if(f.visible){f.y-=dt*23;f.alpha-=dt;if(f.alpha<=0)f.visible=false}
