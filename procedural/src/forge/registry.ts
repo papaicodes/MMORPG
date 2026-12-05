@@ -62,7 +62,7 @@ for(const id of ['ferro-chest','couro-hands','ferro-weapon','coroa-weapon','liga
 register('heavy-study','Golpe poderoso','Animações','Guerreiro','humanoide',180,170,[90,137],'#46362b','original',(c,r,f)=>assets.warrior.draw(c,r,{...f,action:'heavy',drawn:true}),['warrior'])
 register('blade-trace','Rastro da espadona','Efeitos','Combate','humanoide',180,170,[90,137],'#46362b','original',(c,r,f)=>{inspect(c,{only:'rastro',layers:r.layers,marks:[]},()=>assets.warrior.draw(c,r,{...f,action:'heavy',frame:3+f.frame%3,drawn:true}))},['heavy-study'])
 
-for(const k of Object.keys(designs))register('capital-'+k,({keep:'Fortaleza',congress:'Congresso',forge:'Casa da Forja',bank:'Banco de Valen',hall:'Salão da Legião',lodge:'Moradia',shop:'Casa de comércio',arms:'Armeiro',defense:'Coureiro',registry:'Arquivo Real',warehouse:'Armazém','town-court':'Pátio residencial',barracks:'Quartel térreo',workshop:'Oficina de rua'} as Record<string,string>)[k],'Construções','Capital ilustrada','estático',320,288,[160,236],'#697a77','original',(c,r)=>quarterHouse(c,k,r.seed))
+for(const k of Object.keys(designs))register('capital-'+k,({keep:'Fortaleza',congress:'Congresso',forge:'Casa da Forja',bank:'Banco de Valen',hall:'Salão da Legião',lodge:'Moradia',shop:'Casa de comércio',arms:'Armeiro',defense:'Coureiro',registry:'Arquivo Real',warehouse:'Armazém','town-court':'Pátio residencial',barracks:'Quartel térreo',workshop:'Oficina de rua'} as Record<string,string>)[k],'Construções','Capital ilustrada','estático',384,348,[192,286],'#697a77','original',(c,r)=>quarterHouse(c,k,r.seed))
 register('crown','Fonte das Três Agulhas','Objetos','Capital ilustrada','estático',220,180,[90,133],'#728d7f','original',c=>crown(c))
 register('grove','Árvore do burgo','Vegetação','Capital ilustrada','estático',160,160,[65,127],'#839653','original',(c,r)=>woodland(c,r.seed))
 register('ui-frame','Moldura de carvalho e cobre','Interface','Painéis e retratos','estático',256,152,[0,0],'#b99365','original',(c,r)=>frameOrnament(c,256,152,r.seed),['wood','brass'],['Madeira entalhada','Engastes dourados','Gravura da moldura'])
@@ -102,7 +102,7 @@ register('vex-residence','Solar do Vidraceiro','Construções','Experimento Vex'
 for(const [id,item] of Object.entries(catalog)){if(!item.slot||assets['icon-'+id])continue;register('icon-'+id,item.name,item.slot==='weapon'?'Armas':'Equipamentos','Peças e materiais','estático',64,64,[0,0],item.visual.color,'original',(c,r)=>layer(c,'Acabamento da peça',()=>{c.scale(2,2);drawItemIcon(c,{...item,visual:{...item.visual,color:r.color}})}))}
 
 register('portal-valen','Portal Dimensional','Construções','Marcos de Valen','estático',220,220,[110,201],'#8e829a','original',gatePortal)
-register('celeiro-gurgel','Celeiro de Gurgel','Construções','Fazenda Gurgel','estático',320,288,[160,236],'#9e774d','original',(c,r)=>threshingBarn(c,r.seed%2===0))
+register('celeiro-gurgel','Celeiro de Gurgel','Construções','Fazenda Gurgel','estático',384,348,[192,286],'#9e774d','original',(c,r)=>threshingBarn(c,r.seed%2===0))
 
 register('cerca-gurgel','Cerca agrícola','Objetos','Fazenda Gurgel','estático',120,95,[60,62],'#906b46','original',c=>splitRail(c))
 
