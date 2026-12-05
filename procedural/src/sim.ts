@@ -50,10 +50,12 @@ function perform(dt:number){const t=world.target,id=pending??(world.auto?'cut':n
  pending=null;hero.skill=id;hero.foe=t;face(hero,t.x-hero.x,t.y-hero.y);training.energy-=d.cost;training.cool[id]=d.cd;set(hero,id==='cut'&&combo++%2?'diagonal':d.anim,(id==='heavy'?1.2:.85)/attributes().speed)}
 function damage(e:Entity,t:Entity){if(!farm||safe(hero.x,hero.y)||!hero.hp)return;const a=attributes();const {n,critical}=resolve(e===hero?skills[e.skill??'cut'].power:1,wild(e.role)?animals[e.role].attack:a.attack,wild(t.role)?animals[t.role].defense:a.defense,e===hero?a.critical:2);t.hp=Math.max(0,t.hp-n);world.damage.push({e:t,n,critical,effect:e.skill??'cut'});if(!t.hp){set(t,'dead',wild(t.role)?animals[t.role].respawn:1);t.skill=undefined;t.angry=false;t.foe=undefined
  if(t===hero){cancel();world.target=null;hero.time=0;hero.state='dead';window.dispatchEvent(new Event('defeat'))}else if(wild(t.role)){const d=animals[t.role];experience(d.xp);if(journal.accepted&&current()?.species===t.role)journal.count=Math.min(current().count,journal.count+1);const items=d.loot.filter(([,chance])=>Math.random()<chance).map(([id])=>({id,count:1}));if(items.length)drops.push({x:t.x,y:t.y,items});if(world.target===t){world.target=null;pending=null;world.auto=false}}save();return}
- if(wild(t.role)){t.angry=true;t.foe=e}if(!t.duration)set(t,critical||e.skill==='heavy'?'stun':'hurt',critical?.38:e.skill==='heavy'?.31:.22)}
+ if(wild(t.role)){t.angry=true;t.foe=e}
+ const interrupt=critical||e.skill==='heavy'
+ if(!t.duration||(wild(t.role)&&interrupt&&t.state!=='dead'&&t.state!=='respawn'))set(t,interrupt?'stun':'hurt',critical?.46:e.skill==='heavy'?.38:.26)}
 let clock=0
 export function step(dt:number,dx:number,dy:number,run:boolean){if(leaving)return;clock+=dt;training.energy=Math.min(capacity(),training.energy+dt*training.regen);for(const id of Object.keys(skills) as Skill[])training.cool[id]=Math.max(0,training.cool[id]-dt);for(const e of entities){e.time+=dt;if(e===hero&&!e.hp)continue;if(e.duration){if(!e.hit&&e.time>=e.duration*(e.skill?skills[e.skill].impact:.5)){e.hit=true;if(e.state==='draw'||e.state==='sheathe')e.drawn=e.state==='draw';if(e.hp&&e.foe?.hp&&(e.skill||e.state==='slash')){if(e.skill==='spin'){for(const t of entities)if(wild(t.role)&&t.hp&&dist(e,t)<=skills.spin.area)damage(e,t)}else if(dist(e,e.foe)<1.9)damage(e,e.foe)}}
- if(e.time>=e.duration){if(e.state==='dead'){e.hp=e.max;e.x=e.sx;e.y=e.sy;e.foe=undefined;set(e,'respawn',.45);continue}e.skill=undefined;set(e,'idle')}continue}
+ if(e.time>=e.duration){if(e.state==='dead'){e.hp=e.max;e.x=e.sx;e.y=e.sy;e.foe=undefined;set(e,'respawn',.45);continue}e.skill=undefined;set(e,e===hero&&e.drawn?'guard':'idle')}continue}
  if(e===hero){if(dx||dy){move(e,dx+dy,dy-dx,dt*(run?5:3));set(e,run?'run':'walk')}else set(e,e.drawn?'guard':'idle');if(dx||dy)pending=null;else perform(dt)}
  else if(wild(e.role))think(e,hero,dt,clock,move,set,attack)
  }}
